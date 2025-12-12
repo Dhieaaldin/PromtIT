@@ -9,7 +9,7 @@ import { tap } from 'rxjs';
 export class AuthService {
     private http = inject(HttpClient);
     private router = inject(Router);
-    private apiUrl = 'http://localhost:3006/api/auth';
+    private apiUrl = 'http://localhost:3000/api/auth';
 
 
     isAuthenticated = signal<boolean>(!!localStorage.getItem('token'));

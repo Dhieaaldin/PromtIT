@@ -9,7 +9,7 @@ import { AuthService } from '../auth/auth.service';
 export class IdeaService {
     private http = inject(HttpClient);
     private authService = inject(AuthService);
-    private apiUrl = 'http://localhost:3006/api/ideas';
+    private apiUrl = 'http://localhost:3000/api/ideas';
 
     ideas = signal<Idea[]>([]);
     generatingIds = signal<Set<string>>(new Set());
