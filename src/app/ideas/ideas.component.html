@@ -1,0 +1,52 @@
+<div class="ideas-container">
+    <div class="card add-idea-section">
+        <h2>Add New Idea</h2>
+        <div class="input-group">
+            <input type="text" [(ngModel)]="newIdeaContent" (keyup.enter)="addIdea()"
+                placeholder="Enter your idea here..." class="input">
+            <button (click)="addIdea()" class="btn btn-primary">Add Idea</button>
+        </div>
+    </div>
+
+    <div class="ideas-list">
+        @for (idea of ideas(); track idea.id) {
+        <div class="card idea-item">
+            <div class="idea-content">
+                <p class="idea-text">{{ idea.content }}</p>
+                <div class="idea-actions">
+                    <button (click)="generatePrompt(idea.id)" class="btn btn-secondary"
+                        [disabled]="generatingIds().has(idea.id)">
+                        @if (generatingIds().has(idea.id)) {
+                        <span class="loading-spinner"></span> Generating...
+                        } @else {
+                        ⚡ Generate Prompt
+                        }
+                    </button>
+                    <button (click)="deleteIdea(idea.id)" class="btn btn-danger">
+                        🗑️
+                    </button>
+                </div>
+            </div>
+
+            @if (idea.generatedPrompt) {
+            <div class="mt-4">
+                <button (click)="togglePromptVisibility(idea.id)" class="toggle-btn">
+                    {{ visiblePromptIds.has(idea.id) ? '🙈 Hide Prompt' : '👁️ Show Prompt' }}
+                </button>
+
+                @if (visiblePromptIds.has(idea.id)) {
+                <div class="generated-result mt-2">
+                    <strong>Generated Prompt:</strong>
+                    <div class="markdown-content" [innerHTML]="parseMarkdown(idea.generatedPrompt)"></div>
+                </div>
+                }
+            </div>
+            }
+        </div>
+        } @empty {
+        <div class="empty-state">
+            <p>No ideas yet. Start by adding one above!</p>
+        </div>
+        }
+    </div>
+</div>
